@@ -145,7 +145,7 @@ iOS can't respect the Silent switch and keep playing when locked at the same tim
 
 ## Contributing
 
-How to propose and write a PR is in [CONTRIBUTING.md](CONTRIBUTING.md). Rules for the code itself, for coding agents and people, are in [AGENTS.md](AGENTS.md).
+Rules for coding agents (and people) are in [AGENTS.md](AGENTS.md).
 
 ## License
 
