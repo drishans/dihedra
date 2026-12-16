@@ -47,7 +47,7 @@ Vendored code is ported into `core/include/dihedra/eurorack/` so the core stays 
 
 ## Pull requests
 
-End every pull request description with a line naming the AI tool and the exact model that helped write the change, for example `Written with Claude Code using Claude Opus 5.5 (claude-opus-5-5)`. If more than one model worked on it, name each. If no AI was used, write `Written without AI`. A generic line such as "Generated with Claude Code" isn't enough: reviewers weigh a change partly by the model behind it. Commit messages carry no co-author or attribution lines.
+Follow [CONTRIBUTING.md](CONTRIBUTING.md): one problem per PR, a fresh-agent review before opening it, evidence in the PR, and the sections in `.github/pull_request_template.md`. The description's last line names the model and harness that wrote the code, and the reviewer's model if one was used, for example `Written by Claude Opus 5.5 in Claude Code.` A generic line such as "Generated with Claude Code" isn't enough. Commit messages carry no co-author or attribution lines.
 
 ## Forking
 
