@@ -29,14 +29,14 @@
 // Ported to Dihedra from pichenettes/eurorack at f4cfa76 (stmlib at e3bd7c9):
 // FMEngine::Render from plaits/dsp/engine/fm_engine.cc, with SinePM from
 // plaits/dsp/oscillator/sine_oscillator.h, Downsampler from
-// plaits/dsp/downsampler/4x_downsampler.h, ParameterInterpolator from
-// stmlib/dsp/parameter_interpolator.h, and the sine and FIR tables from
-// plaits/resources/lookup_tables.py.
+// plaits/dsp/downsampler/4x_downsampler.h, and the sine and FIR tables from
+// plaits/resources/lookup_tables.py. ParameterInterpolator, from
+// stmlib/dsp/parameter_interpolator.h, is in Stmlib.h.
 //
 // The synthesis is unchanged. Upstream derives the frequencies, FM amount and
 // feedback from note, harmonics, timbre and morph, and quantizes the ratio;
 // here render() takes them directly, so the ratio can sit between whole
-// numbers. Header-only, without stmlib. Changes are under the same license.
+// numbers. Header-only. Changes are under the same license.
 #pragma once
 
 #include <algorithm>
@@ -45,6 +45,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <numbers>
+
+#include "dihedra/eurorack/Stmlib.h"
 
 namespace dihedra::eurorack {
 
@@ -86,28 +88,6 @@ inline float sinePM(uint32_t phase, float pm) {
   const float b = kSineTable[integral + 1];
   return a + (b - a) * fractional;
 }
-
-// Ramps from *state to a new value across a block, and stores where it got to.
-class ParameterInterpolator {
- public:
-  ParameterInterpolator(float* state, float newValue, size_t size)
-      : state_(state),
-        value_(*state),
-        increment_((newValue - *state) / static_cast<float>(size)) {}
-  ~ParameterInterpolator() { *state_ = value_; }
-  ParameterInterpolator(const ParameterInterpolator&) = delete;
-  ParameterInterpolator& operator=(const ParameterInterpolator&) = delete;
-
-  float next() {
-    value_ += increment_;
-    return value_;
-  }
-
- private:
-  float* state_;
-  float value_;
-  float increment_;
-};
 
 // Low-pass filters kOversampling steps down to one sample. The FIR spans two
 // output samples, so one float of state carries over between blocks.

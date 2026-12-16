@@ -7,7 +7,7 @@ BUILD := build
 test: $(BUILD)/core_tests
 	./$(BUILD)/core_tests
 
-$(BUILD)/core_tests: tests/core_tests.cpp $(wildcard include/dihedra/*.h)
+$(BUILD)/core_tests: tests/core_tests.cpp $(wildcard include/dihedra/*.h include/dihedra/eurorack/*.h)
 	@mkdir -p $(BUILD)
 	$(CXX) $(CXXFLAGS) -Iinclude $< -o $@
 

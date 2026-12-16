@@ -3,6 +3,8 @@
 #import <Foundation/Foundation.h>
 #import <AVFAudio/AVFAudio.h>
 
+#import "../Render/DHShaderTypes.h"
+
 NS_ASSUME_NONNULL_BEGIN
 
 typedef NS_ENUM(NSInteger, DHHingeStatus) {
@@ -11,11 +13,27 @@ typedef NS_ENUM(NSInteger, DHHingeStatus) {
   DHHingeStatusFullyOpen = 2,
 };
 
+/// What plays. A two-finger swipe moves between them.
+typedef NS_ENUM(NSInteger, DHInstrument) {
+  DHInstrumentGlass = 0,    // the FM voice, through a low pass gate
+  DHInstrumentBells = 1,    // a struck resonator
+  DHInstrumentStrings = 2,  // plucked and bowed strings
+};
+
 /// What the renderer needs each frame.
 typedef struct {
   float k;        // smoothed symmetry (glides between detents)
   float fine;     // smoothed offset inside the current detent, -1..1
   float kTarget;  // committed detent
+  float foldK;    // the mirrors' k: k, pulled flat by rough feedback, which opens the seam
+  float wakeX;    // the fastest stroke's finger, in the shader's units
+  float wakeY;
+  float wakeVX;   // and the stroke's motion, folded into the mirrors' first wedge, per second
+  float wakeVY;
+  float lookGlass;  // how much of each instrument's look, crossing over on a switch
+  float lookBells;
+  float lookStrings;
+  DHVoiceLight lights[DH_VOICE_LIGHTS];  // each voice's ring and glow
 } DHFrame;
 
 @interface DHCore : NSObject
@@ -34,6 +52,29 @@ typedef struct {
 /// Freezes the symmetry and the harmony where they are and ignores the
 /// hinge until released. Main thread.
 @property (nonatomic, getter=isHeld) BOOL held;
+
+/// What a new note plays. Notes already ringing keep their instrument; the
+/// drone underneath and the picture's look cross over. Main thread.
+@property (nonatomic) DHInstrument instrument;
+
+/// How far the thumb pushes, from 0 to 1: rough feedback on the glass (its
+/// sound drifts flat and the seam opens), longer rings on the bells and
+/// strings. The sound and the picture spring to it together, and back when
+/// it returns to 0. Main thread.
+@property (nonatomic) float morph;
+
+/// Fingers on the kaleidoscope, at points in the shader's units: from the
+/// screen's center, y up, in half the screen's shorter side. Each finger
+/// that lands strikes a note, low at the center and higher toward the edge.
+/// Held, the note sustains; moved, the finger bows it. id names the finger
+/// until it ends. Main thread.
+- (void)touchBeganWithID:(NSInteger)touchID x:(float)x y:(float)y
+    NS_SWIFT_NAME(touchBegan(id:x:y:));
+- (void)touchMovedWithID:(NSInteger)touchID x:(float)x y:(float)y
+    NS_SWIFT_NAME(touchMoved(id:x:y:));
+- (void)touchEndedWithID:(NSInteger)touchID NS_SWIFT_NAME(touchEnded(id:));
+/// Lifts every finger, as when the gesture is cancelled.
+- (void)endAllTouches;
 
 /// Builds the source node. Its render block calls straight into C++ and
 /// captures only a raw pointer: no Objective-C, Swift, ARC or allocation

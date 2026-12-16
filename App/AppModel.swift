@@ -55,6 +55,28 @@ final class AppModel {
     didSet { audio.isMuted = isMuted }
   }
 
+  /// What a new note plays.
+  var instrument: Instrument {
+    didSet {
+      instrument.store()
+      core.instrument = instrument.core
+    }
+  }
+
+  /// How far the thumb pushes, from 0 to 1: rough feedback on the glass,
+  /// longer rings on the bells and strings.
+  var morph: Double = 0 {
+    didSet { core.morph = Float(morph) }
+  }
+
+  /// Fingers playing notes, at points in the shader's units (from the
+  /// screen's center, y up, in half the screen's shorter side). id names a
+  /// finger until it ends.
+  func touchBegan(id: Int, at p: SIMD2<Float>) { core.touchBegan(id: id, x: p.x, y: p.y) }
+  func touchMoved(id: Int, to p: SIMD2<Float>) { core.touchMoved(id: id, x: p.x, y: p.y) }
+  func touchEnded(id: Int) { core.touchEnded(id: id) }
+  func endAllTouches() { core.endAllTouches() }
+
   /// Debug: drive the app from the on-screen fold control even on a Duo.
   var simulateHinge = false {
     didSet { if simulateHinge { pushVirtualAngle() } }
@@ -72,8 +94,11 @@ final class AppModel {
   init() {
     let core = DHCore()
     let mode = SoundMode.stored
+    let instrument = Instrument.stored
+    core.instrument = instrument.core
     self.core = core
     self.soundMode = mode
+    self.instrument = instrument
     self.audio = AudioController(core: core, mode: mode)
 
     let source = PictureSource.stored
