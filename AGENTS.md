@@ -4,7 +4,7 @@ Notes for coding agents (and people) working on Dihedra. The README covers what 
 
 ## What this is
 
-An iPhone Duo app where the hinge angle sets the symmetry k of a Metal kaleidoscope and the ratio of an FM drone. A header-only C++20 core does the hinge mapping and the DSP. An Objective-C++ bridge (`App/Bridge/DHCore`) connects it to a SwiftUI app.
+An iPhone Duo app where the hinge angle sets the symmetry k of a Metal kaleidoscope and the ratio of an FM drone, and fingers play notes over it on three instruments (glass, bells, strings). A header-only C++20 core does the hinge mapping and the DSP. An Objective-C++ bridge (`App/Bridge/DHCore`) connects it to a SwiftUI app.
 
 ## Commands
 
@@ -25,7 +25,7 @@ Without macOS you can run the core tests and the shader preview, but you can't b
 
 **Feel lives in one place.** Detent, filter, spring and gain constants are all in `core/include/dihedra/Tuning.h`. Audio and visuals run the same springs from those constants so the picture and the sound glide together. Don't give them separate values.
 
-**Shader uniforms.** `App/Render/DHShaderTypes.h` is shared by Swift, Objective-C and Metal. Keep it to plain `float` fields so the layout matches everywhere. If you change it, update `Shaders.metal`, `Renderer.swift` and `tools/shader_preview.py` together.
+**Shader uniforms.** `App/Render/DHShaderTypes.h` is shared by Swift, Objective-C and Metal. Keep its structs (`DHUniforms` in buffer 0, the `DHVoiceLight` array in buffer 1) to plain `float` fields so the layout matches everywhere. If you change it, update `Shaders.metal`, `Renderer.swift` and `tools/shader_preview.py` together.
 
 **Shader preview.** `tools/shader_preview.py` is a hand-kept numpy port of `Shaders.metal`. When you change the shader, port the change and render a preview to check it, including a non-integer k (a seam should appear at 6 o'clock).
 

@@ -5,7 +5,7 @@ struct AcknowledgementsView: View {
   var body: some View {
     ScrollView {
       VStack(alignment: .leading, spacing: 16) {
-        Text("Dihedra's FM voice is ported from Emilie Gillet's eurorack code, used under the MIT license.")
+        Text("Dihedra's voices (the FM glass, the bells' resonator, the strings and the low pass gate) are ported from Emilie Gillet's eurorack code, used under the MIT license.")
         Link("github.com/pichenettes/eurorack", destination: URL(string: "https://github.com/pichenettes/eurorack")!)
         Text(Self.eurorackLicense)
           .font(.footnote)
@@ -20,7 +20,7 @@ struct AcknowledgementsView: View {
   }
 
   private static let eurorackLicense = """
-    Copyright 2016 Emilie Gillet.
+    Copyright 2012-2016 Emilie Gillet.
 
     Permission is hereby granted, free of charge, to any person obtaining a copy \
     of this software and associated documentation files (the "Software"), to deal \

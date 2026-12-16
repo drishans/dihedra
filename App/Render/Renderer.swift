@@ -103,7 +103,18 @@ extension Renderer: MTKViewDelegate {
       fine: frame.fine,
       energy: 0,
       sourceMix: cameraMix,
-      sourceAngle: camera.levelAngle)
+      sourceAngle: camera.levelAngle,
+      foldK: frame.foldK,
+      wakeX: frame.wakeX,
+      wakeY: frame.wakeY,
+      wakeVX: frame.wakeVX,
+      wakeVY: frame.wakeVY,
+      lookGlass: frame.lookGlass,
+      lookBells: frame.lookBells,
+      lookStrings: frame.lookStrings)
+    // Each voice's ring and glow: DH_VOICE_LIGHTS of them, laid out as the
+    // shader's array.
+    var lights = frame.lights
 
     if let cameraFrame {
       encoder.setRenderPipelineState(cameraPipeline)
@@ -115,6 +126,11 @@ extension Renderer: MTKViewDelegate {
       encoder.setRenderPipelineState(glassPipeline)
     }
     encoder.setFragmentBytes(&uniforms, length: MemoryLayout<DHUniforms>.stride, index: 0)
+    withUnsafeBytes(of: &lights) { bytes in
+      if let base = bytes.baseAddress {
+        encoder.setFragmentBytes(base, length: bytes.count, index: 1)
+      }
+    }
     encoder.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
     encoder.endEncoding()
     commands.present(drawable)
