@@ -45,6 +45,10 @@ From phase 3 the app vendors DSP from [pichenettes/eurorack](https://github.com/
 
 Vendored code is ported into `core/include/dihedra/eurorack/` so the core stays header-only and warning-free. Each file starts with the upstream notice, names the upstream files and commit it came from, and says what changed. Keep the synthesis identical: before committing a port, build the upstream code beside it and compare their output on the same inputs, then pin a few upstream samples in `core/tests/core_tests.cpp`, as `testEurorackFMMatchesUpstream` does. Never use the name "Mutable Instruments" or the names of its modules in the app's name, UI text or App Store metadata.
 
+## Pull requests
+
+End every pull request description with a line naming the AI tool and the exact model that helped write the change, for example `Written with Claude Code using Claude Opus 5.5 (claude-opus-5-5)`. If more than one model worked on it, name each. If no AI was used, write `Written without AI`. A generic line such as "Generated with Claude Code" isn't enough: reviewers weigh a change partly by the model behind it. Commit messages carry no co-author or attribution lines.
+
 ## Forking
 
 The code is MIT licensed. The name Dihedra and the app icon are not part of the license. Before publishing a fork, change the app name, icon, `bundleIdPrefix` and `PRODUCT_BUNDLE_IDENTIFIER` in `project.yml`, and put your own team ID in `Config/Local.xcconfig` (copy it from `Local.xcconfig.example`).
