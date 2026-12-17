@@ -94,6 +94,7 @@ core/
                     (ported from pichenettes/eurorack, MIT)
   tests/            core_tests.cpp
 tools/shader_preview.py   numpy port of the shader for quick look checks
+tools/app_icon.py         draws the app icon into App/Assets.xcassets
 ```
 
 ## Sound settings

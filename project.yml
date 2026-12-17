@@ -37,6 +37,7 @@ targets:
         SWIFT_OBJC_BRIDGING_HEADER: App/Bridge/Dihedra-Bridging-Header.h
         HEADER_SEARCH_PATHS:
           - $(SRCROOT)/core/include
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         # Keep it on iPhone: no Mac or Vision Pro "Designed for iPhone" builds.
