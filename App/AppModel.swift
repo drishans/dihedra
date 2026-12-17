@@ -142,6 +142,10 @@ final class AppModel {
   func scenePhaseChanged(_ phase: ScenePhase) {
     audio.scenePhaseChanged(phase)
     camera.isSceneActive = phase == .active
+    // Folding the phone plays it as much as touching does, but only touches
+    // reset the auto-lock timer, so keep the screen on while the app is in
+    // front.
+    UIApplication.shared.isIdleTimerDisabled = phase == .active
   }
 
   private func pushVirtualAngle() {
